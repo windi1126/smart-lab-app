@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Riwayat Peminjaman Saya</h2><hr>
+
+<div class="card shadow table-responsive">
+    <div class="card-body">
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>ID Alat</th>
+                    <th>Jumlah</th>
+                    <th>📅 Tanggal Pinjam</th>
+                    <th>⏰ Batas Kembali</th>
+                    <th>Status</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for pin in peminjaman %}
+                <tr>
+                    <td>{{ pin.alat_id }}</td>
+                    <td>{{ pin.jumlah }}</td>
+                    <!-- Tanggal pinjam warna hitam/biasa -->
+                    <td>{{ pin.tanggal_pinjam or '-' }}</td>
+                    <!-- Batas kembali warna MERAH dan tebal agar mencolok -->
+                    <td><b class="text-danger">⏰ {{ pin.batas_kembali or '-' }}</b></td>
+                    <td>
+                        <span class="badge bg-{{ 'warning' if pin.status=='Pending' else 'success' if pin.status=='Approved' else 'danger' if pin.status=='Rejected' else 'info' }}">
+                            {{ pin.status }}
+                        </span>
+                    </td>
+                    <td>
+                        {% if pin.status == 'Approved' %}
+                            <form action="{{ url_for('kembalikan_alat', id=pin.id) }}" method="POST">
+                                <button type="submit" class="btn btn-info btn-sm">Kembalikan</button>
+                            </form>
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

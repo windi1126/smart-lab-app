@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Kelola Alat Laboratorium</h2>
+<button class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#addAlatModal">Tambah Alat</button>
+
+<div class="card shadow">
+    <div class="card-body table-responsive">
+        <table class="table table-bordered">
+            <thead>
+                <tr><th>No</th><th>Nama</th><th>Deskripsi</th><th>Stok</th><th>Kondisi</th><th>Aksi</th></tr>
+            </thead>
+            <tbody>
+                {% for alat in alats %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ alat.nama }}</td>
+                    <td>{{ alat.deskripsi }}</td>
+                    <td>{{ alat.stok }}</td>
+                    <td>{{ alat.kondisi }}</td>
+                    <td>
+                        <form action="{{ url_for('delete_alat', id=alat.id) }}" method="POST" onsubmit="return confirm('Hapus alat ini?')">
+                            <button type="submit" class="btn btn-danger btn-sm">Hapus</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Modal Tambah Alat -->
+<div class="modal fade" id="addAlatModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <form method="POST" action="{{ url_for('manage_alat') }}">
+          <div class="modal-header"><h5 class="modal-title">Tambah Alat Baru</h5></div>
+          <div class="modal-body">
+              <div class="mb-2"><label>Nama Alat</label><input type="text" name="nama" class="form-control" required></div>
+              <div class="mb-2"><label>Deskripsi</label><textarea name="deskripsi" class="form-control" required></textarea></div>
+              <div class="mb-2"><label>Stok</label><input type="number" name="stok" class="form-control" required min="0"></div>
+              <div class="mb-2"><label>Kondisi</label>
+                  <select name="kondisi" class="form-select">
+                      <option value="Baik">Baik</option>
+                      <option value="Rusak Ringan">Rusak Ringan</option>
+                      <option value="Rusak Berat">Rusak Berat</option>
+                  </select>
+              </div>
+          </div>
+          <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+              <button type="submit" class="btn btn-primary">Simpan</button>
+          </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

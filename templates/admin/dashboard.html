@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Dashboard Admin</h2><hr>
+
+<!-- EMBLEM BOBOIBOY LANGSUNG DI SINI -->
+<div class="boboiboy-emblem">
+    <div class="emblem-circle">
+        <span class="emblem-icon">⚡</span>
+    </div>
+    <div class="emblem-text">
+        <h5>Smart Lab</h5>
+        <p>Sistem Peminjaman Alat</p>
+    </div>
+</div>
+
+<style>
+.boboiboy-emblem {
+    text-align: center;
+    margin: 20px 0;
+}
+.emblem-circle {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, #0066cc, #cc0000); /* Biru ke Merah */
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 10px;
+    box-shadow: 0 0 20px rgba(0, 102, 204, 0.3);
+}
+.emblem-icon {
+    font-size: 2rem;
+    color: white;
+}
+.emblem-text h5 {
+    color: #0066cc;
+    font-weight: bold;
+    margin-bottom: 0;
+}
+.emblem-text p {
+    color: #666;
+    font-size: 0.9rem;
+}
+</style>
+<!-- AKHIR EMBLEM -->
+
+<div class="row">
+    <div class="col-md-4 mb-3">
+        <div class="card bg-info text-white">
+            <div class="card-body">
+                <h5>Total Jenis Alat</h5><h2>{{ total_alat }}</h2>
+                <a href="{{ url_for('manage_alat') }}" class="btn btn-light btn-sm">Kelola Alat</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card bg-success text-white">
+            <div class="card-body">
+                <h5>Total User</h5><h2>{{ total_user }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card bg-warning text-dark">
+            <div class="card-body">
+                <h5>Permintaan Pending</h5><h2>{{ pending }}</h2>
+                <a href="{{ url_for('manage_peminjaman') }}" class="btn btn-dark btn-sm">Verifikasi</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>

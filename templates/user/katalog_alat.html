@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Katalog Alat Smart Lab 🧪💡</h2><hr>
+
+<!-- LIVE SEARCH -->
+<div class="mb-4">
+    <input type="text" id="searchInput" class="form-control" placeholder="🔍 Cari nama alat...">
+</div>
+
+<div class="row" id="katalogContainer">
+    {% for alat in alats %}
+    
+    <!-- Gilir warna aura secara otomatis menggunakan loop.cycle -->
+    {% set aura_class = loop.cycle('aura-fisika', 'aura-biologi', 'aura-kimia', 'aura-elektro', 'aura-it') %}
+    
+    <!-- Efek Animasi AOS diletakkan di kolom pembungkus -->
+    <div class="col-md-4 mb-4" data-aos="fade-up">
+        <div class="card h-100 shadow-sm {{ aura_class }}">
+            <div class="card-body d-flex flex-column">
+                
+                <h5 class="card-title">{{ alat.nama }}</h5>
+                <p class="card-text text-muted">{{ alat.deskripsi }}</p>
+                
+                <!-- Progress Bar Stok -->
+                <!-- Progress Bar Stok -->
+<div class="mt-2 mb-3">
+    <small class="text-muted">Ketersediaan Stok</small>
+    <div class="progress" style="height: 8px; border-radius: 10px;">
+        {% if alat.stok <= 3 %}
+            <div class="progress-bar bg-danger" role="progressbar" style="width: {{ alat.stok_percent }}%;"></div>
+        {% else %}
+            <div class="progress-bar bg-success" role="progressbar" style="width: {{ alat.stok_percent }}%;"></div>
+        {% endif %}
+    </div>
+    <small class="float-end"><b>{{ alat.stok }}</b> unit tersisa</small>
+</div>
+                
+                {% if alat.stok > 0 %}
+                <div class="mt-auto">
+                    <form method="POST" action="{{ url_for('katalog_alat') }}">
+                        <input type="hidden" name="alat_id" value="{{ alat.id }}">
+                        <div class="mb-2">
+                            <input type="number" name="jumlah" class="form-control form-control-sm" placeholder="Jumlah pinjam" min="1" max="{{ alat.stok }}" required>
+                        </div>
+                        <div class="mb-2">
+                            <input type="date" name="tgl_pinjam" class="form-control form-control-sm" required>
+                        </div>
+                        <div class="mb-2">
+                            <input type="date" name="batas_kembali" class="form-control form-control-sm" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-sm w-100">Pinjam Alat</button>
+                    </form>
+                </div>
+                {% else %}
+                <button class="btn btn-secondary btn-sm w-100 mt-auto" disabled>Stok Habis</button>
+                {% endif %}
+                
+            </div>
+        </div>
+    </div>
+    
+    {% endfor %}
+</div>
+
+<!-- SCRIPT UNTUK AOS ANIMASI & LIVE SEARCH -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  // Inisialisasi AOS
+  AOS.init({
+    duration: 800,
+    once: true
+  });
+
+  // Logika Live Search
+  document.getElementById('searchInput').addEventListener('keyup', function() {
+    let filter = this.value.toLowerCase();
+    let cards = document.querySelectorAll('#katalogContainer .col-md-4');
+    
+    cards.forEach(function(card) {
+      let title = card.querySelector('.card-title').textContent.toLowerCase();
+      if (title.includes(filter)) {
+        card.style.display = '';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  });
+</script>
+
+{% endblock %}

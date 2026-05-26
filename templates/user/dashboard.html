@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Dashboard Pengguna</h2><hr>
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <div class="card bg-primary text-white">
+            <div class="card-body">
+                <h5>Peminjaman Aktif</h5><h2>{{ peminjaman_aktif }}</h2>
+                <a href="{{ url_for('riwayat') }}" class="btn btn-light btn-sm">Lihat Riwayat</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 mb-3">
+        <div class="card bg-success text-white">
+            <div class="card-body">
+                <h5>Pinjam Alat Baru</h5><h2>+</h2>
+                <a href="{{ url_for('katalog_alat') }}" class="btn btn-light btn-sm">Lihat Katalog</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

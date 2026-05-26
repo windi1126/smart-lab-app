@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Verifikasi Peminjaman</h2><hr>
+
+<div class="card shadow table-responsive">
+    <div class="card-body">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>User</th>
+                    <th>Alat</th>
+                    <th>Jumlah</th>
+                    <th>📅 Tgl Pinjam</th>
+                    <th>⏰ Batas Kembali</th>
+                    <th>Status</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for pin in peminjaman %}
+                <tr>
+                    <td>{{ pin.user_id }}</td>
+                    <td>{{ pin.alat_id }}</td>
+                    <td>{{ pin.jumlah }}</td>
+                    <!-- Tanggal pinjam warna biasa -->
+                    <td>{{ pin.tanggal_pinjam }}</td>
+                    <!-- Batas kembali warna MERAH dan tebal -->
+                    <td><b class="text-danger">⏰ {{ pin.batas_kembali or '-' }}</b></td>
+                    <td>
+                        <span class="badge bg-{{ 'warning' if pin.status=='Pending' else 'success' if pin.status=='Approved' else 'danger' if pin.status=='Rejected' else 'info' }}">
+                            {{ pin.status }}
+                        </span>
+                    </td>
+                    <td>
+                        {% if pin.status == 'Pending' %}
+                            <form action="{{ url_for('approve_peminjaman', id=pin.id) }}" method="POST" class="d-inline">
+                                <button type="submit" class="btn btn-success btn-sm">Approve</button>
+                            </form>
+                            <form action="{{ url_for('reject_peminjaman', id=pin.id) }}" method="POST" class="d-inline">
+                                <button type="submit" class="btn btn-danger btn-sm">Reject</button>
+                            </form>
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
